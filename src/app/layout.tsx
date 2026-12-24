@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { Inter, Playfair_Display } from "next/font/google";
-import { CartProvider } from "@/store/cart-context";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import "./globals.css";
@@ -18,9 +17,9 @@ const playfair = Playfair_Display({
 });
 
 export const metadata: Metadata = {
-  title: "Pratham Prarthana Furniture | Made to Last Generations",
+  title: "Pratham Prathna Furniture | Original Sagwan Wood Furniture",
   description:
-    "Discover premium Sagwan wood furniture, handcrafted with care and backed by a 50-year warranty on Sagwan wood.",
+    "Premium solid wood furniture and custom craftsmanship from original Sagwan wood, with a 50-year guarantee.",
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
@@ -29,11 +28,9 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   return (
     <html lang="en" className={`${inter.variable} ${playfair.variable}`}>
       <body>
-        <CartProvider>
-          <SiteHeader />
-          {children}
-          <SiteFooter whatsappNumber={whatsappNumber} />
-        </CartProvider>
+        <SiteHeader />
+        {children}
+        <SiteFooter whatsappNumber={whatsappNumber} />
       </body>
     </html>
   );

@@ -1,213 +1,349 @@
-import Image from "next/image";
 import Link from "next/link";
-import { categories, products } from "@/features/products/data";
-import { ProductCard } from "@/components/product-card";
+import { EnquiryForm } from "@/components/enquiry-form";
 import { StorefrontIcon } from "@/components/storefront-icon";
-import { EnquiryLinks } from "@/components/enquiry-links";
 
-const assurances = [
-  { number: "01", title: "50 years warranty", note: "On Sagwan wood" },
-  { number: "02", title: "Authentic Sagwan", note: "Naturally enduring" },
-  { number: "03", title: "Made by hand", note: "Crafted with intention" },
-  { number: "04", title: "Made for you", note: "Custom designs welcome" },
+const collections = [
+  {
+    title: "Living Room",
+    description: "Sofa sets, center tables, TV units, cabinets and display units.",
+  },
+  {
+    title: "Bedroom",
+    description: "Beds, wardrobes, dressing tables and bedside storage.",
+  },
+  {
+    title: "Dining Room",
+    description: "Dining tables, chairs, crockery units and complete dining sets.",
+  },
+  {
+    title: "Home & Office",
+    description: "Office tables, study tables, bookshelves and workstations.",
+  },
+  {
+    title: "Traditional & Decorative",
+    description: "Wooden swings, doors, temples, partitions and panels.",
+  },
+  {
+    title: "Custom Creations",
+    description: "Personalized clocks, carvings, nameplates and wooden art.",
+  },
+];
+
+const reasons = [
+  {
+    number: "01",
+    title: "100% Original Sagwan Wood",
+    text: "Natural strength, character and enduring beauty.",
+  },
+  {
+    number: "02",
+    title: "50-Year Guarantee",
+    text: "Furniture made to become part of generations.",
+  },
+  {
+    number: "03",
+    title: "Custom-Made Designs",
+    text: "Dimensions and details shaped around your space.",
+  },
+  {
+    number: "04",
+    title: "Skilled Wooden Craftsmanship",
+    text: "Careful work from experienced hands.",
+  },
+  {
+    number: "05",
+    title: "Wide Furniture Collection",
+    text: "Thoughtful pieces for every room and purpose.",
+  },
+  {
+    number: "06",
+    title: "Personalized Creations",
+    text: "Bring a sketch, reference or idea and make it yours.",
+  },
 ];
 
 export function HomePage({
-  contactEmail,
   whatsappNumber,
 }: {
   contactEmail?: string;
   whatsappNumber?: string;
 }) {
-  const featuredProducts = products.filter((product) => product.featured).slice(0, 6);
-
   return (
     <main>
-      <section className="hero-section">
+      <section className="hero-section" id="home">
         <div className="hero-copy">
-          <p className="eyebrow"><span className="eyebrow-rule" /> Heirlooms in the making</p>
-          <h1>Furniture made to <em>last generations.</em></h1>
+          <p className="eyebrow">
+            <span className="eyebrow-rule" />
+            Original Sagwan Wood
+          </p>
+          <h1>
+            Crafted by Nature.
+            <em>Designed by You.</em>
+          </h1>
           <p className="hero-description">
-            Discover the timeless beauty of authentic Sagwan wood, crafted to bring elegance and lasting character to your home.
+            Discover timeless furniture handcrafted from original Sagwan wood.
+            From timeless classics to your own custom designs, we bring your
+            vision to life.
           </p>
           <div className="hero-actions">
-            <Link href="/shop" className="button button-dark">
-              Explore all furniture <StorefrontIcon name="arrow-right" size={18} />
+            <Link href="#collections" className="button button-dark">
+              Explore Collection
+              <StorefrontIcon name="arrow-right" size={18} />
             </Link>
-            <Link href="#craftsmanship" className="text-link">
-              Discover our craft <span aria-hidden="true">↘</span>
+            <Link href="#custom" className="text-link">
+              Design Your Furniture
+              <span aria-hidden="true">↘</span>
             </Link>
           </div>
-          <div className="hero-promise">
-            <span className="promise-seal" aria-hidden="true">50</span>
-            <p><strong>A 50-year warranty</strong><br />on Sagwan wood. A promise that lives on.</p>
+          <div className="hero-guarantee">
+            <span aria-hidden="true">50</span>
+            <p>
+              <strong>50-Year Guarantee</strong>
+              <small>Crafted for lasting generations</small>
+            </p>
           </div>
-          <span className="hero-index">01 — 03</span>
         </div>
-        <div className="hero-visual">
-          <Image
-            src="/images/hero/living-room.webp"
-            alt="Sunlit living room with warm timber accents and crafted furniture"
-            fill
-            priority
-            sizes="(max-width: 760px) 100vw, 58vw"
-            className="hero-image"
-          />
-          <div className="hero-image-caption">
-            <span>THE ART OF LIVING WELL</span>
-            <span>01 / SAGWAN COLLECTION</span>
-          </div>
-          <div className="hero-image-mark" aria-hidden="true">P.</div>
+        <div className="hero-visual image-placeholder" role="img" aria-label="Furniture image placeholder">
+          <span>Feature Photograph</span>
+          <small>16 / 10</small>
         </div>
       </section>
 
-      <section className="assurance-strip" aria-label="Our promises">
-        {assurances.map((item) => (
-          <div className="assurance-item" key={item.number}>
-            <span className="assurance-number">{item.number}</span>
-            <div>
-              <p>{item.title}</p>
-              <small>{item.note}</small>
-            </div>
-          </div>
-        ))}
+      <section className="brand-introduction section" id="about">
+        <div className="brand-intro-copy">
+          <p className="eyebrow">
+            <span className="eyebrow-rule" />
+            Our Story
+          </p>
+          <h2>
+            More Than Furniture.
+            <em>A Legacy of Craftsmanship.</em>
+          </h2>
+        </div>
+        <div className="brand-intro-details">
+          <p>
+            Pratham Prathna Furniture specializes in creating long-lasting
+            wooden furniture using original Sagwan wood. Each piece balances
+            natural wood quality with skilled craftsmanship and thoughtful,
+            personalized design.
+          </p>
+          <ul className="intro-values" aria-label="Brand qualities">
+            <li>Natural wood quality</li>
+            <li>Skilled craftsmanship</li>
+            <li>Personalized designs</li>
+            <li>Long-lasting durability</li>
+          </ul>
+        </div>
+        <div className="brand-intro-visual image-placeholder" role="img" aria-label="Business photograph placeholder">
+          <span>About Photograph</span>
+          <small>4 / 5</small>
+        </div>
       </section>
 
-      <section className="section category-section" id="collections">
+      <section className="collection-section section" id="collections">
         <div className="section-heading">
           <div>
-            <p className="eyebrow"><span className="eyebrow-rule" /> Find your forever piece</p>
-            <h2>Considered for <em>every room.</em></h2>
+            <p className="eyebrow">
+              <span className="eyebrow-rule" />
+              Explore Our Collection
+            </p>
+            <h2>
+              Made for Every
+              <em>Part of Your Home.</em>
+            </h2>
           </div>
-          <Link className="text-link section-heading-link" href="/shop">
-            Explore all collections <StorefrontIcon name="arrow-right" size={17} />
-          </Link>
+          <p className="section-heading-note">
+            Solid wood furniture for everyday living, special spaces and
+            meaningful details.
+          </p>
         </div>
-        <div className="category-grid">
-          {categories.map((category, index) => {
-            const href =
-              category.name === "Customized Furniture"
-                ? "#custom"
-                : `/shop?category=${encodeURIComponent(category.name)}`;
-
-            return (
-              <Link
-                href={href}
-                className={`category-card category-card-${index + 1}`}
-                key={category.name}
+        <div className="collection-grid">
+          {collections.map((item, index) => (
+            <article className="collection-card" key={item.title}>
+              <div
+                className="collection-image image-placeholder"
+                role="img"
+                aria-label={`${item.title} furniture image placeholder`}
               >
-                <Image
-                  src={category.image}
-                  alt={`${category.name} furniture collection`}
-                  fill
-                  sizes="(max-width: 640px) 48vw, (max-width: 1024px) 32vw, 24vw"
-                  className="category-image"
-                />
-                <span className="category-shade" />
-                <span className="category-copy">
-                  <small>{category.description}</small>
-                  <span>{category.name}</span>
-                </span>
-                <span className="category-arrow"><StorefrontIcon name="arrow-right" size={18} /></span>
-              </Link>
-            );
-          })}
-        </div>
-      </section>
-
-      <section className="section featured-section">
-        <div className="section-heading">
-          <div>
-            <p className="eyebrow"><span className="eyebrow-rule" /> Pieces with presence</p>
-            <h2>Made to be <em>lived with.</em></h2>
-          </div>
-          <Link className="text-link section-heading-link" href="/shop">
-            View the full collection <StorefrontIcon name="arrow-right" size={17} />
-          </Link>
-        </div>
-        <div className="product-grid">
-          {featuredProducts.map((product, index) => (
-            <ProductCard key={product.id} product={product} index={index} />
+                <span>Product Image</span>
+                <small>0{index + 1}</small>
+              </div>
+              <div className="collection-card-copy">
+                <h3>{item.title}</h3>
+                <p>{item.description}</p>
+                <Link href="#contact" className="card-link">
+                  Enquire about this collection
+                  <StorefrontIcon name="arrow-right" size={16} />
+                </Link>
+              </div>
+            </article>
           ))}
-        </div>
-        <div className="mobile-center-link">
-          <Link href="/shop" className="button button-outline-dark">
-            View all furniture <StorefrontIcon name="arrow-right" size={18} />
-          </Link>
-        </div>
-      </section>
-
-      <section className="warranty-section" id="warranty">
-        <div className="warranty-image-wrap">
-          <Image
-            src="/images/products/wardrobe.webp"
-            alt="Warm wood furniture detail in a thoughtfully composed interior"
-            fill
-            sizes="(max-width: 760px) 100vw, 50vw"
-            className="warranty-image"
-          />
-          <span className="warranty-image-caption">ROOTED IN NATURE · MADE TO ENDURE</span>
-        </div>
-        <div className="warranty-copy">
-          <p className="eyebrow eyebrow-light"><span className="eyebrow-rule" /> A promise beyond the present</p>
-          <span className="warranty-number">50<span> YEARS</span></span>
-          <h2>A promise that <em>lasts generations.</em></h2>
-          <p>
-            Every piece made with Sagwan wood carries a 50-year warranty on the wood — a quiet confidence in a material shaped by time.
-          </p>
-          <Link className="text-link text-link-light" href="#contact">
-            Ask us about the warranty <StorefrontIcon name="arrow-right" size={17} />
-          </Link>
-          <span className="warranty-footnote">For warranty details, please contact our studio.</span>
-        </div>
-      </section>
-
-      <section className="craft-section section" id="craftsmanship">
-        <div className="craft-image-wrap">
-          <Image
-            src="/images/products/dining-table.webp"
-            alt="Hand-finished dining furniture surrounded by natural light"
-            fill
-            sizes="(max-width: 760px) 100vw, 48vw"
-            className="craft-image"
-          />
-          <span className="craft-stamp" aria-hidden="true">Made<br />with care</span>
-        </div>
-        <div className="craft-copy">
-          <p className="eyebrow"><span className="eyebrow-rule" /> The beauty of making</p>
-          <h2>Your vision.<br /><em>Our craftsmanship.</em></h2>
-          <p>
-            The best pieces feel as though they have always belonged. We bring together enduring Sagwan wood and considered design to create furniture that feels personal to your home.
-          </p>
-          <div className="craft-points">
-            <div><span>01</span><p>Natural wood, chosen for its character.</p></div>
-            <div><span>02</span><p>Thoughtful proportions, shaped around your space.</p></div>
-            <div><span>03</span><p>Custom designs, made with you in mind.</p></div>
-          </div>
-          <Link className="button button-dark" href="#custom">
-            Create something personal <StorefrontIcon name="arrow-right" size={18} />
-          </Link>
         </div>
       </section>
 
       <section className="custom-section" id="custom">
-        <div className="custom-background" aria-hidden="true" />
-        <div className="custom-content">
-          <p className="eyebrow eyebrow-light"><span className="eyebrow-rule" /> Made around you</p>
-          <h2>Some things are<br />better <em>made for you.</em></h2>
-          <p>Share the space, the sketch, or the feeling you have in mind. Let’s shape a piece that belongs there.</p>
-          <EnquiryLinks email={contactEmail} whatsappNumber={whatsappNumber} />
+        <div className="custom-copy">
+          <p className="eyebrow">
+            <span className="eyebrow-rule" />
+            Custom Furniture
+          </p>
+          <h2>
+            Imagine It.
+            <em>Design It. We&apos;ll Craft It.</em>
+          </h2>
+          <p className="custom-description">
+            Have a design in mind? Bring us your inspiration, sketch,
+            photograph or simply explain your idea. We will help transform it
+            into a beautiful wooden creation.
+          </p>
+          <Link href="#contact" className="button button-dark">
+            Create Your Custom Furniture
+            <StorefrontIcon name="arrow-right" size={18} />
+          </Link>
         </div>
-        <div className="custom-side-note">
-          <span>CRAFTED WITH INTENTION</span>
-          <span>MADE TO BECOME YOURS</span>
+        <div className="custom-process" aria-label="Customization process">
+          {[
+            ["01", "Share Your Idea", "Bring your design, reference or concept."],
+            ["02", "Discuss & Customize", "Choose dimensions, details and finish."],
+            ["03", "Craftsmanship Begins", "Our craftsmen shape your vision."],
+            ["04", "Your Creation Is Ready", "Receive furniture made to your requirements."],
+          ].map(([number, title, text]) => (
+            <div className="process-step" key={number}>
+              <span>{number}</span>
+              <div>
+                <h3>{title}</h3>
+                <p>{text}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+        <div className="custom-visual image-placeholder" role="img" aria-label="Custom furniture and carving photograph placeholder">
+          <span>Custom Furniture / Carving</span>
+          <small>Ready for photograph</small>
         </div>
       </section>
 
-      <section className="closing-note">
-        <span className="closing-flower" aria-hidden="true">✳</span>
-        <p>Furniture made to last generations.</p>
-        <span>Pratham Prarthana Furniture</span>
+      <section className="craft-section section" id="craftsmanship">
+        <div className="craft-heading">
+          <p className="eyebrow">
+            <span className="eyebrow-rule" />
+            Wooden Art &amp; Craftsmanship
+          </p>
+          <h2>
+            Every Detail
+            <em>Tells a Story.</em>
+          </h2>
+          <p>
+            Ordinary wood is transformed through intricate carving and
+            traditional craftsmanship into meaningful, artistic and
+            personalized creations.
+          </p>
+        </div>
+        <div className="craft-gallery">
+          {[
+            "Intricate Wooden Carving",
+            "Customized Wooden Clocks",
+            "Decorative Wooden Wall Art",
+          ].map((title, index) => (
+            <article className="craft-card" key={title}>
+              <div
+                className="craft-image image-placeholder"
+                role="img"
+                aria-label={`${title} image placeholder`}
+              >
+                <span>Craft Photograph</span>
+                <small>0{index + 1}</small>
+              </div>
+              <h3>{title}</h3>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section className="guarantee-section" id="warranty">
+        <div className="guarantee-seal" aria-hidden="true">
+          <strong>50</strong>
+          <span>Years</span>
+        </div>
+        <div className="guarantee-copy">
+          <p className="eyebrow eyebrow-light">
+            <span className="eyebrow-rule" />
+            Lasting Confidence
+          </p>
+          <h2>
+            Made to Last.
+            <em>Guaranteed for 50 Years.</em>
+          </h2>
+          <p>
+            Furniture crafted using original Sagwan wood, designed to become a
+            lasting part of your home.
+          </p>
+          <Link href="#contact" className="text-link text-link-light">
+            Discuss Your Furniture
+            <StorefrontIcon name="arrow-right" size={17} />
+          </Link>
+        </div>
+      </section>
+
+      <section className="why-section section">
+        <div className="section-heading">
+          <div>
+            <p className="eyebrow">
+              <span className="eyebrow-rule" />
+              Why Choose Us
+            </p>
+            <h2>
+              Crafted with Purpose.
+              <em>Made for Life.</em>
+            </h2>
+          </div>
+        </div>
+        <div className="reason-grid">
+          {reasons.map((reason) => (
+            <article className="reason-card" key={reason.number}>
+              <span>{reason.number}</span>
+              <h3>{reason.title}</h3>
+              <p>{reason.text}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section className="contact-section" id="contact">
+        <div className="contact-copy">
+          <p className="eyebrow eyebrow-light">
+            <span className="eyebrow-rule" />
+            Begin a Conversation
+          </p>
+          <h2>
+            Have a Design in Mind?
+            <em>Let&apos;s Build It.</em>
+          </h2>
+          <p>
+            Tell us what you want to create. Our team can help with dimensions,
+            design details and the right wood finish.
+          </p>
+          <div className="contact-details">
+            {whatsappNumber ? (
+              <a
+                href={`https://wa.me/${whatsappNumber.replace(/\D/g, "")}`}
+                target="_blank"
+                rel="noreferrer"
+              >
+                <StorefrontIcon name="whatsapp" size={19} />
+                WhatsApp Us
+              </a>
+            ) : (
+              <span>WhatsApp contact</span>
+            )}
+            <span>Phone number placeholder</span>
+            <span>Business address placeholder</span>
+          </div>
+          <div className="map-placeholder image-placeholder" role="img" aria-label="Google Maps location placeholder">
+            <span>Google Maps Location</span>
+          </div>
+        </div>
+        <EnquiryForm />
       </section>
     </main>
   );

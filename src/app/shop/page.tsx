@@ -1,17 +1,10 @@
-import { Suspense } from "react";
-import { ShopCatalog } from "@/components/shop-catalog";
+import { redirect } from "next/navigation";
 
 export const metadata = {
-  title: "Shop Furniture | Pratham Prarthana Furniture",
-  description: "Browse the Pratham Prarthana demo collection of handcrafted Sagwan wood furniture.",
+  title: "Furniture Collection | Pratham Prathna Furniture",
+  description: "Explore solid wood furniture and custom creations from Pratham Prathna Furniture.",
 };
 
 export default function ShopPage() {
-  return (
-    <main>
-      <Suspense fallback={<div className="shop-loading" aria-label="Loading furniture collection" />}>
-        <ShopCatalog />
-      </Suspense>
-    </main>
-  );
+  redirect("/#collections");
 }

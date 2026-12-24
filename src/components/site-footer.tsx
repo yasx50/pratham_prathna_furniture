@@ -6,49 +6,52 @@ export function SiteFooter({ whatsappNumber }: { whatsappNumber?: string }) {
   const whatsappUrl = digits ? `https://wa.me/${digits}` : null;
 
   return (
-    <footer className="site-footer" id="contact">
+    <footer className="site-footer">
       <div className="footer-main">
         <div className="footer-brand">
           <Link className="brand-mark brand-mark-light" href="/">
             <span className="brand-symbol" aria-hidden="true">P</span>
             <span className="brand-name">
-              <span>PRATHAM PRARTHANA</span>
-              <small>FURNITURE · EST. WITH CARE</small>
+              <span>PRATHAM PRATHNA</span>
+              <small>FURNITURE</small>
             </span>
           </Link>
-          <p>Timeless forms, thoughtfully crafted in Sagwan wood.</p>
-          {whatsappUrl && (
-            <a className="footer-whatsapp" href={whatsappUrl} target="_blank" rel="noreferrer">
-              <StorefrontIcon name="whatsapp" size={18} />
-              Speak with our studio
-            </a>
-          )}
+          <p>Original Sagwan Wood. 50-Year Guarantee. Your Design, Our Craftsmanship.</p>
         </div>
         <div className="footer-column">
           <p className="footer-heading">Explore</p>
-          <Link href="/shop">Shop all furniture</Link>
-          <Link href="/#collections">Shop by category</Link>
-          <Link href="/#craftsmanship">Our craftsmanship</Link>
-          <Link href="/#warranty">50-year promise</Link>
+          <Link href="/#collections">Our Collection</Link>
+          <Link href="/#custom">Custom Furniture</Link>
+          <Link href="/#craftsmanship">Our Craftsmanship</Link>
+          <Link href="/#about">About Us</Link>
         </div>
         <div className="footer-column">
-          <p className="footer-heading">Your order</p>
-          <Link href="/cart">Shopping bag</Link>
-          <Link href="/shop">Continue browsing</Link>
-          <span className="footer-demo-note">Demo collection · Prices shown in INR</span>
+          <p className="footer-heading">Furniture</p>
+          <Link href="/#collections">Living Room</Link>
+          <Link href="/#collections">Bedroom</Link>
+          <Link href="/#collections">Dining Room</Link>
+          <Link href="/#collections">Home &amp; Office</Link>
         </div>
         <div className="footer-column footer-contact">
-          <p className="footer-heading">Make it yours</p>
-          <p>Have a room or a piece in mind? We would love to hear what you are imagining.</p>
-          <Link className="footer-contact-link" href="/#custom">
-            Start a custom conversation <StorefrontIcon name="arrow-right" size={16} />
-          </Link>
+          <p className="footer-heading">Contact</p>
+          <span>Phone number placeholder</span>
+          <span>Business address placeholder</span>
+          {whatsappUrl ? (
+            <a href={whatsappUrl} target="_blank" rel="noreferrer">
+              WhatsApp <StorefrontIcon name="arrow-right" size={15} />
+            </a>
+          ) : (
+            <span>WhatsApp link placeholder</span>
+          )}
+          <div className="footer-socials" aria-label="Social media links">
+            <a href="#" aria-label="Instagram">Instagram</a>
+            <a href="#" aria-label="Facebook">Facebook</a>
+          </div>
         </div>
       </div>
       <div className="footer-bottom">
-        <span>© Pratham Prarthana Furniture</span>
-        <span>Made for homes that gather.</span>
-        <span>All prices and products are demo content.</span>
+        <span>© Pratham Prathna Furniture</span>
+        <span>Original Sagwan Wood · Made with Craftsmanship</span>
       </div>
     </footer>
   );

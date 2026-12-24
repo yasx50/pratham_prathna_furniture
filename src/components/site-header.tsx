@@ -3,27 +3,26 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
-import { useCart } from "@/store/cart-context";
 import { StorefrontIcon } from "@/components/storefront-icon";
 
 const links = [
   { label: "Home", href: "/" },
-  { label: "Shop all", href: "/shop" },
-  { label: "Collections", href: "/#collections" },
-  { label: "Our story", href: "/#craftsmanship" },
+  { label: "Our Collection", href: "/#collections" },
+  { label: "Custom Furniture", href: "/#custom" },
+  { label: "Our Craftsmanship", href: "/#craftsmanship" },
+  { label: "About Us", href: "/#about" },
   { label: "Contact", href: "/#contact" },
 ];
 
 export function SiteHeader() {
   const [menuOpen, setMenuOpen] = useState(false);
   const pathname = usePathname();
-  const { count } = useCart();
 
   return (
     <>
       <div className="announcement-bar">
         <span className="announcement-star" aria-hidden="true">✳</span>
-        <p>50 years warranty on Sagwan wood</p>
+        <p>50-year guarantee on furniture</p>
         <span className="announcement-note">A promise made to last</span>
       </div>
       <header className="site-header">
@@ -37,11 +36,11 @@ export function SiteHeader() {
           >
             <StorefrontIcon name={menuOpen ? "close" : "menu"} />
           </button>
-          <Link className="brand-mark" href="/" aria-label="Pratham Prarthana Furniture home">
+          <Link className="brand-mark" href="/" aria-label="Pratham Prathna Furniture home">
             <span className="brand-symbol" aria-hidden="true">P</span>
             <span className="brand-name">
-              <span>PRATHAM PRARTHANA</span>
-              <small>FURNITURE · EST. WITH CARE</small>
+              <span>PRATHAM PRATHNA</span>
+              <small>FURNITURE</small>
             </span>
           </Link>
           <nav className="desktop-nav" aria-label="Main navigation">
@@ -55,10 +54,8 @@ export function SiteHeader() {
               </Link>
             ))}
           </nav>
-          <Link className="header-cart" href="/cart" aria-label={`Shopping bag, ${count} items`}>
-            <span className="cart-label">Bag</span>
-            <StorefrontIcon name="bag" size={20} />
-            <span className="cart-count" aria-live="polite">{count}</span>
+          <Link className="header-quote" href="/#contact">
+            Get a Quote
           </Link>
         </div>
         <div className={`mobile-nav ${menuOpen ? "is-open" : ""}`} aria-hidden={!menuOpen}>
