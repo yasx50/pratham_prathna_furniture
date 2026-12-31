@@ -1,31 +1,38 @@
 import Link from "next/link";
+import Image from "next/image";
 import { EnquiryForm } from "@/components/enquiry-form";
 import { StorefrontIcon } from "@/components/storefront-icon";
 
-const collections = [
+const featuredArtworks = [
   {
-    title: "Living Room",
-    description: "Sofa sets, center tables, TV units, cabinets and display units.",
+    name: "The Regal Lion",
+    image: "/artwork/20261217_213252.jpg.jpeg",
+    description: "A noble presence, carved in wood to bring quiet grandeur to your walls.",
   },
   {
-    title: "Bedroom",
-    description: "Beds, wardrobes, dressing tables and bedside storage.",
+    name: "The Seven Horses",
+    image: "/artwork/20261217_214538.jpg.jpeg",
+    description: "Seven spirited forms capture the grace and promise of a journey in motion.",
   },
   {
-    title: "Dining Room",
-    description: "Dining tables, chairs, crockery units and complete dining sets.",
+    name: "The River Heritage",
+    image: "/artwork/20261217_213631.jpg.jpeg",
+    description: "A flowing riverside scene, preserving the poetry of a life shaped by water.",
   },
   {
-    title: "Home & Office",
-    description: "Office tables, study tables, bookshelves and workstations.",
+    name: "The Wild Stallion",
+    image: "/artwork/20261217_214847.jpg.jpeg",
+    description: "Untamed strength and natural movement meet in a striking wooden portrait.",
   },
   {
-    title: "Traditional & Decorative",
-    description: "Wooden swings, doors, temples, partitions and panels.",
+    name: "The Forest Story",
+    image: "/artwork/20261217_213440.jpg.jpeg",
+    description: "A richly detailed woodland tableau, alive with the stillness of the forest.",
   },
   {
-    title: "Custom Creations",
-    description: "Personalized clocks, carvings, nameplates and wooden art.",
+    name: "The River Reverie",
+    image: "/artwork/20261217_215453.jpg.jpeg",
+    description: "An evocative waterside scene that invites a slower, more thoughtful gaze.",
   },
 ];
 
@@ -145,35 +152,39 @@ export function HomePage({
           <div>
             <p className="eyebrow">
               <span className="eyebrow-rule" />
-              Explore Our Collection
+              Exclusive Wood Artwork
             </p>
             <h2>
-              Made for Every
-              <em>Part of Your Home.</em>
+              Stories Shaped
+              <em>in Wood.</em>
             </h2>
           </div>
           <p className="section-heading-note">
-            Solid wood furniture for everyday living, special spaces and
-            meaningful details.
+            A considered collection of carved artworks, each with a story of
+            its own.
           </p>
         </div>
         <div className="collection-grid">
-          {collections.map((item, index) => (
-            <article className="collection-card" key={item.title}>
-              <div
-                className="collection-image image-placeholder"
-                role="img"
-                aria-label={`${item.title} furniture image placeholder`}
-              >
-                <span>Product Image</span>
-                <small>0{index + 1}</small>
+          {featuredArtworks.map((item, index) => (
+            <article className="collection-card artwork-card" key={item.name}>
+              <div className="collection-image artwork-image">
+                <Image
+                  src={item.image}
+                  alt={`${item.name} wooden artwork`}
+                  fill
+                  sizes="(max-width: 560px) 100vw, (max-width: 820px) 50vw, 29vw"
+                  priority={index < 3}
+                />
               </div>
               <div className="collection-card-copy">
-                <h3>{item.title}</h3>
+                <p className="artwork-label">Exclusive Wood Artwork</p>
+                <h3>{item.name}</h3>
                 <p>{item.description}</p>
-                <Link href="#contact" className="card-link">
-                  Enquire about this collection
-                  <StorefrontIcon name="arrow-right" size={16} />
+                <Link
+                  href={`/?enquiry=${encodeURIComponent(item.name)}#contact`}
+                  className="card-link"
+                >
+                  View Details &amp; Enquire <span aria-hidden="true">→</span>
                 </Link>
               </div>
             </article>

@@ -1,9 +1,15 @@
 "use client";
 
-import { FormEvent, useState } from "react";
+import { FormEvent, useEffect, useState } from "react";
 
 export function EnquiryForm() {
   const [submitted, setSubmitted] = useState(false);
+  const [message, setMessage] = useState("");
+
+  useEffect(() => {
+    const artwork = new URLSearchParams(window.location.search).get("enquiry");
+    if (artwork) setMessage(`I would like to enquire about ${artwork}.`);
+  }, []);
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -39,6 +45,7 @@ export function EnquiryForm() {
             <option>Home &amp; Office</option>
             <option>Traditional &amp; Decorative</option>
             <option>Custom Creation</option>
+            <option>Wooden Artwork</option>
           </select>
         </label>
         <label className="form-wide">
@@ -51,7 +58,12 @@ export function EnquiryForm() {
         </label>
         <label className="form-wide">
           Message
-          <textarea name="message" rows={4} />
+          <textarea
+            name="message"
+            rows={4}
+            value={message}
+            onChange={(event) => setMessage(event.target.value)}
+          />
         </label>
       </div>
       <button type="submit" className="button button-light form-submit">
